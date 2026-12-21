@@ -398,6 +398,11 @@ N2 = -math.pi / 2
 TODOS = [C0, A0, G0, D0_, C1, *CUATRO, C2, T2, U2, V2, C3]
 
 
+for _o in sc.objects:                                                 # lo lejano no proyecta sombra sobre sí mismo (manchas en las lomas)
+    if _o.name.startswith(("duna", "nube")): _o.visible_shadow = False
+SOL.use_shadow_jitter = False
+
+
 def update(f):
     camara(f)
     for a in TODOS: ocultar(a, True)
