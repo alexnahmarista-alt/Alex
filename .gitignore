@@ -1,0 +1,11 @@
+mis-videos/*/capas/
+mis-videos/*/audio/
+mis-videos/*/revision/
+mis-videos/*/final/
+mis-videos/*/*.wav
+mis-videos/*/*.json
+!mis-videos/*/guion.json
+__pycache__/
+perfil.json
+.env
+instalado.json

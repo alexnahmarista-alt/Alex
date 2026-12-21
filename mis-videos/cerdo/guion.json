@@ -1,0 +1,284 @@
+{
+ "titulo": "Por qué «cerdo» no debería ser un insulto",
+ "escena": "cerdo",
+ "tope_caracteres": 1400,
+ "lineas": [
+  {
+   "texto": "Decirle cerdo a alguien es llamarlo sucio, tonto, egoísta y tragón.",
+   "tts": "[playful] Decirle cerdo a alguien es llamarlo sucio, tonto, egoísta y tragón."
+  },
+  {
+   "texto": "Pero casi nada de eso es cierto.",
+   "tts": "[firm] Pero casi nada de eso es cierto."
+  },
+  {
+   "texto": "¿Sucio? Si tiene espacio, hace del baño lejos de donde duerme. Y se mete al lodo porque casi no suda: así se refresca hasta dos grados.",
+   "tts": "[curious] ¿Sucio? Si tiene espacio, hace del baño lejos de donde duerme. Y se mete al lodo porque casi no suda: así se refresca hasta dos grados."
+  },
+  {
+   "texto": "¿Tonto? En un experimento, cuatro cerdos aprendieron a mover una palanca con el hocico para jugar un videojuego. En una de las pruebas, los cuatro acertaron más que por pura suerte.",
+   "tts": "[curious] ¿Tonto? En un experimento, cuatro cerdos aprendieron a mover una palanca con el hocico para jugar un videojuego. En una de las pruebas, los cuatro acertaron más que por pura suerte."
+  },
+  {
+   "texto": "¿Egoísta? Unos científicos encerraron a un cerdo. Sus compañeros le abrieron la puerta por su cuenta. Lo liberaron en el ochenta y cinco por ciento de los casos.",
+   "tts": "[curious] ¿Egoísta? Unos científicos encerraron a un cerdo. Sus compañeros le abrieron la puerta por su cuenta. Lo liberaron en el ochenta y cinco por ciento de los casos."
+  },
+  {
+   "texto": "¿Tragón? Ahí sí tienen razón. Suelto en el campo, pasa más de la mitad del día buscando comida. Y la encuentra bajo tierra, porque tiene el triple de genes de olfato que tú.",
+   "tts": "[playful] ¿Tragón? Ahí sí tienen razón. Suelto en el campo, pasa más de la mitad del día buscando comida. Y la encuentra bajo tierra, porque tiene el triple de genes de olfato que tú."
+  },
+  {
+   "texto": "Sucio: falso. Tonto: falso. Egoísta: falso. Tragón: cierto.",
+   "tts": "[firm] Sucio: falso. Tonto: falso. Egoísta: falso. Tragón: cierto."
+  },
+  {
+   "texto": "Así que si te dicen cerdo, te están llamando limpio, listo y buen amigo.",
+   "tts": "[warm] Así que si te dicen cerdo, te están llamando limpio, listo y buen amigo."
+  }
+ ],
+ "eventos": {
+  "sucio0": "1:sucio",
+  "tonto0": "1:tonto",
+  "egoista0": "1:egoista",
+  "tragon0": "1:tragon",
+  "casi": "2:^",
+  "sucio": "3:sucio",
+  "espacio": "3:si",
+  "bano": "3:hace",
+  "duerme": "3:donde",
+  "lodo": "3:y",
+  "suda": "3:casi",
+  "refresca": "3:asi",
+  "tonto": "4:tonto",
+  "cuatro": "4:cuatro",
+  "palanca": "4:mover",
+  "juego": "4:para",
+  "pruebas": "4:en#2",
+  "egoista": "5:egoista",
+  "encerraron": "5:unos",
+  "companeros": "5:sus",
+  "abrieron": "5:abrieron",
+  "libre": "5:lo",
+  "dato85": "5:ochenta",
+  "tragon": "6:tragon",
+  "campo": "6:suelto",
+  "encuentra": "6:y",
+  "triple": "6:porque",
+  "cierre": "7:^",
+  "asi": "8:^",
+  "amigo": "8:buen"
+ },
+ "textos": [
+  [
+   "1:cerdo",
+   "CERDO"
+  ],
+  [
+   "1:sucio",
+   "SUCIO"
+  ],
+  [
+   "1:tonto",
+   "TONTO"
+  ],
+  [
+   "1:egoista",
+   "EGOÍSTA"
+  ],
+  [
+   "1:tragon",
+   "TRAGÓN"
+  ],
+  [
+   "2:^",
+   ""
+  ],
+  [
+   "2:cierto",
+   "¿CIERTO?"
+  ],
+  [
+   "3:sucio",
+   "¿SUCIO?"
+  ],
+  [
+   "3:bano",
+   "SU BAÑO"
+  ],
+  [
+   "3:donde",
+   "SU CAMA"
+  ],
+  [
+   "3:lodo",
+   "BAÑO DE LODO"
+  ],
+  [
+   "3:casi",
+   "CASI NO SUDA"
+  ],
+  [
+   "3:refresca",
+   ""
+  ],
+  [
+   "4:tonto",
+   "¿TONTO?"
+  ],
+  [
+   "4:cuatro",
+   "4 CERDOS"
+  ],
+  [
+   "4:palanca",
+   "UNA PALANCA"
+  ],
+  [
+   "4:videojuego",
+   "UN VIDEOJUEGO"
+  ],
+  [
+   "4:cuatro#2",
+   ""
+  ],
+  [
+   "5:egoista",
+   "¿EGOÍSTA?"
+  ],
+  [
+   "5:encerraron",
+   "ENCERRADO"
+  ],
+  [
+   "5:companeros",
+   "SUS COMPAÑEROS"
+  ],
+  [
+   "5:abrieron",
+   "LE ABREN"
+  ],
+  [
+   "5:liberaron",
+   "¡LIBRE!"
+  ],
+  [
+   "5:ochenta",
+   ""
+  ],
+  [
+   "6:tragon",
+   "¿TRAGÓN?"
+  ],
+  [
+   "6:ahi",
+   "ESO SÍ"
+  ],
+  [
+   "6:campo",
+   "EN EL CAMPO"
+  ],
+  [
+   "6:mitad",
+   ""
+  ],
+  [
+   "6:encuentra",
+   "BAJO TIERRA"
+  ],
+  [
+   "6:triple",
+   ""
+  ],
+  [
+   "7:^",
+   ""
+  ],
+  [
+   "8:limpio",
+   "LIMPIO"
+  ],
+  [
+   "8:listo",
+   "LISTO"
+  ],
+  [
+   "8:buen",
+   "BUEN AMIGO"
+  ]
+ ],
+ "tarjetas": [
+  {
+   "de": "3:hasta",
+   "a": "4:^",
+   "icono": "termometro",
+   "grande": "−2 °C",
+   "chico": "con el lodo"
+  },
+  {
+   "de": "4:cuatro#2",
+   "a": "5:^",
+   "grande": "4 DE 4",
+   "chico": "mejor que la suerte"
+  },
+  {
+   "de": "5:ochenta",
+   "a": "6:^",
+   "grande": "85 %",
+   "chico": "de los encerrados, libres"
+  },
+  {
+   "de": "6:mitad",
+   "a": "6:y",
+   "grande": "+50 %",
+   "chico": "del día busca comida"
+  },
+  {
+   "de": "6:triple",
+   "a": "7:^",
+   "grande": "×3",
+   "chico": "genes de olfato"
+  }
+ ],
+ "checklist": {
+  "items": [
+   [
+    "7:sucio",
+    "SUCIO",
+    0
+   ],
+   [
+    "7:tonto",
+    "TONTO",
+    0
+   ],
+   [
+    "7:egoista",
+    "EGOÍSTA",
+    0
+   ],
+   [
+    "7:tragon",
+    "TRAGÓN",
+    1
+   ]
+  ],
+  "fin": "8:^"
+ },
+ "sfx": [
+  [
+   "3:y+0.7",
+   "golpe",
+   0.4
+  ],
+  [
+   "5:abrieron-6f",
+   "whoosh",
+   0.4
+  ],
+  [
+   "8:amigo>",
+   "ding",
+   0.4
+  ]
+ ]
+}
