@@ -490,9 +490,147 @@ def update(f):
         cam((O5, .9, lerp(3.3, 2.75, q)), lerp(-7, 0, q), 2.5, lerp(9.0, 6.0, q)); cae(LL5, f, O5, .75, 10)
 
 
+# ============================================================ VERSIÓN DE 1 MINUTO · tomas nuevas (cuadros 1000–1899)
+O6, O7, O8 = 1200.0, 1400.0, 1600.0
+N = dict(n1=1000, n2=1120, n4=1228, n5=1330, n6=1444, n7=1558, n8=1678, n9=1792, fin=1900)
+rp.seed(77)
+# ------------------------------------------------------------ 6 · cementerio
+b6 = nombres(); losa("cem", O6, 6.0, 6.5, ((NIE, 0, -.35), ("#5B4C45", -.35, -1.0), ("#3E3A40", -1.0, -1.8)))
+def lapida(nm, x, y, w, h, c, giro_=0, cruz=False):
+    m = low("lap" + c, c)
+    if cruz:
+        a = cj(f"lap_{nm}a", -.07, -.06, 0, .07, .06, h, c); b_ = cj(f"lap_{nm}b", -w / 2, -.06, h * .62, w / 2, .06, h * .62 + .14, c); L = [a, b_]
+        for o in L: o.location = (o.location.x + x, o.location.y + y, o.location.z)
+    else: o = ojiva(f"lap_{nm}", x, y, -.05, w, h, m, .09); L = [o]
+    for o in L: o.rotation_euler = (rp.uniform(-.05, .05), giro_, 0)
+    bola(f"lapn_{nm}", 1, low("c" + NIE, NIE), (w * .8, .34, .13), 2, (x, y, 0), None, .06)
+lapida("m", O6 + .55, 1.0, .95, 1.35, "#7C8798")
+for j, (x, y, w, h, cr) in enumerate(((-2.0, 1.9, .7, .95, 0), (2.7, 2.2, .75, 1.1, 0), (-3.7, .6, .7, 1.5, 1), (4.1, .2, .7, .9, 0), (-1.0, 4.2, .7, 1.6, 1), (1.6, 4.4, .7, 1.0, 0), (-3.4, 4.0, .7, .9, 0), (3.8, 4.6, .8, 1.6, 1), (-4.6, -2.4, .7, .9, 0))): lapida(f"{j}", O6 + x, y, w, h, ("#5D6778", "#677184", "#525C6D")[j % 3], rp.uniform(-.1, .1), cr)
+cj("lap_nom", O6 + .3, .895, .72, O6 + .8, .912, .75, "#424B5A"); cj("lap_nom2", O6 + .36, .895, .6, O6 + .74, .912, .63, "#424B5A")
+loft("velt", [(O6 + 1.2, .55, .0, .05, .05), (O6 + 1.2, .55, .2, .045, .045)], low("cera", "#E8DCC0"), 7, .03); FL6 = loft("flama6", [(0, 0, 0, .004, .004), (0, 0, .035, .02, .02), (0, 0, .1, .002, .002)], k.plano("flama", "#FFC768", 4.0), 6, 0); FL6.location = (O6 + 1.2, .55, .205)
+def rosa(nm, x, y, z, a, c="#9E2B34"):
+    d = Vector((math.cos(a), math.sin(a), 0)); loft(f"ros_{nm}t", [(x, y, z, .009, .009), (*(Vector((x, y, z + .02)) + d * .34), .009, .009)], low("tallo", "#38513A"), 5, 0); bola(f"ros_{nm}f", .062, low("ros" + c, c), (1, 1, .85), 1, tuple(Vector((x, y, z + .035)) + d * .38), None, .16)
+for j, a in enumerate((2.6, 2.95, 3.35)): rosa(f"c{j}", O6 + .75, .55 + j * .05, .06, a)
+seco("c1", O6 - 2.9, 2.6, 1.35); seco("c2", O6 + 3.4, 3.4, 1.5); seco("c3", O6 + 5.0, -1.8, 1.0)
+cj("igl_n", O6 - 5, 30, -4, O6 + 3, 38, 5, "#222C3E"); cj("igl_t", O6 + 3, 29, -4, O6 + 6.4, 33, 9, "#222C3E"); cono("igl_p", 2.6, .03, 7, 4, low("lejos", "#222C3E"), (O6 + 4.7, 31, 9)).rotation_euler = (0, 0, math.pi / 4)
+ojiva("igl_v", O6 + 4.7, 28.95, 5.6, .9, 2.0, k.plano("luz_cas", "#FFB455", 1.5), .03)
+nubes_t("n6", O6, 7, 45, 16, 26, 1.2); picos("p6", O6, 9, 55, 18, nieve="#8EA3BC"); NV6 = malla_puntos("niev6", 420, (6, 6, 9), copo, k.plano("copo", "#DCE8F5", .8)); pone(6, b6)
+
+# ------------------------------------------------------------ 7 · hielo sin fin
+b7 = nombres(); losa("pol", O7, 7, 15, (("#A9C0D6", 0, -.3), ("#5E88AE", -.3, -1.3), ("#2F4E74", -1.3, -2.6)))
+for j in range(20):
+    x, y = rp.choice((-1, 1)) * rp.uniform(2.4, 6.4), rp.uniform(-9, 14); s = rp.uniform(.5, 1.7); o = cono(f"tem7{j}", s * .6, .05, s * 1.6, 5, low("tempano", "#86A6C6"), (O7 + x, y, -.03)); o.rotation_euler = (rp.uniform(-.2, .2), rp.uniform(-.2, .2), j)
+for j in range(12): bola(f"mon7{j}", 1, low("c" + NIE, NIE), (rp.uniform(.6, 1.3), rp.uniform(.5, 1), .14), 2, (O7 + rp.choice((-1, 1)) * rp.uniform(1.9, 6), rp.uniform(-13, 13), 0), None, .06)
+LUNA = bola("luna7", 9.5, k.plano("luna", "#C9DCF2", .85), (1, .05, 1), 3, (O7 + 5.0, 95, 14.0), None, 0); LUNA.visible_shadow = False
+picos("p7", O7, 11, 70, 11, "#34465C", "#7F97B2", 70); NV7 = malla_puntos("niev7", 520, (6, 9, 8), copo, k.plano("copo", "#DCE8F5", .8))
+HU7 = [bola(f"hu7{j}", .12, low("huella", "#8093AB"), (.8, 1.5, .07), 1, (O7 + 1.0 + (.15 if j % 2 else -.15), -4 + j * .5, .002), None, 0) for j in range(26)]; pone(7, b7)
+
+# ------------------------------------------------------------ 8 · el espejo de agua (la criatura de abajo es su reflejo)
+b8 = nombres(); SN8 = low("c" + NIE, NIE); me = bpy.data.meshes.new("orilla"); bm = bmesh.new(); r_ = random.Random(9); nn = 30
+inn = [((2.0 + r_.uniform(-.16, .16)) * math.cos(2 * math.pi * j / nn), -2.25 + (1.95 + r_.uniform(-.12, .12)) * math.sin(2 * math.pi * j / nn)) for j in range(nn)]; ou = []
+for j in range(nn): a = 2 * math.pi * j / nn; c_, s_ = math.cos(a), math.sin(a); q = 6.0 / max(abs(c_), abs(s_)); ou.append((c_ * q, -2.25 + s_ * q))
+V = [[bm.verts.new((O8 + x, y, z)) for x, y in L] for L, z in ((inn, .03), (ou, .03), (inn, -.03), (ou, -.03))]
+for j in range(nn):
+    q = (j + 1) % nn; bm.faces.new((V[0][j], V[1][j], V[1][q], V[0][q])); bm.faces.new((V[2][j], V[2][q], V[3][q], V[3][j])); bm.faces.new((V[0][j], V[0][q], V[2][q], V[2][j])); bm.faces.new((V[1][j], V[3][j], V[3][q], V[1][q]))
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); o = obj("orilla", me, SN8); o.visible_shadow = False
+AG = bpy.data.materials.new("agua8"); AG.use_nodes = True; AG.surface_render_method = 'BLENDED'; _n = AG.node_tree.nodes; _n.clear(); _o = _n.new("ShaderNodeOutputMaterial"); _m = _n.new("ShaderNodeMixShader"); _t = _n.new("ShaderNodeBsdfTransparent"); _e = _n.new("ShaderNodeEmission")
+_t.inputs[0].default_value = (.62, .78, .95, 1); _e.inputs[0].default_value = (*lin("#17304A"), 1); _m.inputs[0].default_value = .3; AG.node_tree.links.new(_t.outputs[0], _m.inputs[1]); AG.node_tree.links.new(_e.outputs[0], _m.inputs[2]); AG.node_tree.links.new(_m.outputs[0], _o.inputs[0])
+me = bpy.data.meshes.new("agua8"); bm = bmesh.new(); bm.faces.new([bm.verts.new((O8 + x * 1.12, -2.25 + (y + 2.25) * 1.12, 0)) for x, y in inn]); bm.to_mesh(me); bm.free(); o = obj("agua8", me, AG); o.visible_shadow = False
+OND = []
+for j in range(3):
+    me = bpy.data.meshes.new(f"onda{j}"); bm = bmesh.new(); A = [bm.verts.new((r * math.cos(a * math.pi / 14), r * math.sin(a * math.pi / 14), 0)) for r in (1, .965) for a in range(28)]
+    for a in range(28): bm.faces.new((A[a], A[(a + 1) % 28], A[28 + (a + 1) % 28], A[28 + a]))
+    bm.to_mesh(me); bm.free(); o = obj(f"onda{j}", me, k.plano("onda", "#A9CDEB", .75)); o.visible_shadow = False; OND.append(o)
+GOT = bola("gota8", .016, k.plano("lagr", "#D9F0FF", 1.6), (1, 1, 1.7), 1, (0, 0, -9), None, 0)
+for j, (x, y, s) in enumerate(((-2.7, 1.2, .5), (2.6, .6, .42), (-2.9, -2.6, .38), (3.0, -1.6, .5), (1.7, 1.8, .55))): bola(f"rocl{j}", s, low("roca", "#434B59"), (1.2, 1, .75), 1, (O8 + x, y, .12), None, .15)
+seco("l1", O8 - 2.4, 2.4, 1.1); seco("l2", O8 + 2.9, 2.9, 1.25); NV8 = malla_puntos("niev8", 300, (5, 3, 7), copo, k.plano("copo", "#DCE8F5", .8)); pone(8, b8)
+picos("p8", O8, 9, 45, 16, nieve="#8EA3BC"); BLOQUE[8] += [o for o in sc.objects if o.name.startswith(("pic_p8", "pin_p8"))]
+CR3 = persona("Cr3", "#DCC9A6", "#14131A", "#4A3527", "#4A3527", "#2C2726", 2.36, 1.3, abrigo="#4A3527", criatura=True); CR3["root"].scale.z *= -1
+
+# ------------------------------------------------------------ añadidos al laboratorio y a la aldea
+_ms = low("sil", "#070A10"); SIL = [bola("sil_c", .2, _ms, (.85, .02, 1.2), 2, (0, 3.2, 3.72), None, .02), loft("sil_t", [(0, 3.2, 1.72, .012, .6), (0, 3.2, 2.7, .012, .58), (0, 3.2, 3.12, .012, .5), (0, 3.2, 3.3, .012, .2), (0, 3.2, 3.6, .012, .1)], _ms, 9, 0), loft("sil_p", [(0, 3.2, 3.2, .012, .2), (0, 3.2, 3.45, .012, .25), (0, 3.2, 3.8, .012, .215), (0, 3.2, 3.94, .012, .15), (0, 3.2, 3.99, .012, .06)], _ms, 9, .03)]
+for sg in (1, -1): SIL += [bola(f"sil_o{sg}", .03, k.plano("sil_ojo", "#F6DC8C", 2.6), (1.15, .3, .7), 1, (sg * .08, 3.165, 3.74), None, 0)]
+_a = nombres(); rosa("lab1", MX - .35, MY - .05, MZ + .36, .3, "#D8D3CE"); rosa("lab2", MX - .3, MY - .16, MZ + .34, .1, "#9E2B34"); ROL = [o for o in sc.objects if o.name not in _a]
+NIN = [bola("nin_c", .1, low("sombra_a", "#3A2414"), (1, .15, 1.15), 1, (O2 - .22, 1.488, 1.68), None, .03), loft("nin_t", [(O2 - .22, 1.488, 1.36, .015, .13), (O2 - .22, 1.488, 1.53, .015, .1), (O2 - .22, 1.488, 1.6, .015, .04)], low("sombra_a", "#3A2414"), 7, 0)]
+EXTRA = SIL + ROL + NIN
+for o in EXTRA: ver(o, False)
+BN = (("n2", 6), ("n4", 0), ("n5", 0), ("n6", 2), ("n7", 8), ("n8", 4), ("n9", 0), ("fin", 7))
+
+
+def apoya(P, z0=.006):
+    """Sube o baja al personaje hasta que su punto más bajo toque el suelo."""
+    bpy.context.view_layer.update(); P["root"].location.z += z0 - min((o.matrix_world @ v.co).z for o in P["todo"] if o.name[4:].startswith(("falda", "bo", "pie", "pan")) for v in o.data.vertices)
+
+
+def nuevas(f):
+    b = next(q for t, q in BN if f < N[t]); s01 = lambda a, d: seno(rampa(f, a, d)); up = bpy.context.view_layer.update
+    if b != _b[0]:
+        _b[0] = b
+        for q, L in BLOQUE.items():
+            for o in L: ver(o, q == b)
+    for P in (VIC, VI2, CR1, CR2, CR3): quita(P)
+    for L in (CH1, CH2, RA2, RA5, RA5b, RA6, RA6b, VIDR, LAG, EXTRA): [ver(o, False) for o in L]
+    ver(BRI, False); resp = .02 * math.sin(f * .16)
+    if b == 0:
+        ver(SAB1, True); ver(SAB2, False); ver(FRC, True); FRC.location = (2.75, .95, .04); FRC.rotation_euler = (0, 0, 0); FLAMA.scale = (1, 1, 1 + .15 * math.sin(f * .9)); ver(FLAMA, True)
+    if f < N["n2"]:                                                     # N1 · la tumba de su madre
+        q = s01(1000, 118); al = s01(1066, 26); FL6.scale = (1, 1, 1 + .15 * math.sin(f * .9))
+        posa(VI2, O6 - .3, .1, .95, torso=lerp(.16, .02, al) + resp * .5, cab=(lerp(.5, -.12, al), 0, 0), bd=(.35, .0, .9), bi=(.35, .0, .9), dd=lerp(.3, 1.35, al), di=lerp(.3, 1.35, al), ceja=lerp(-.4, .3, al), ojo=lerp(.5, 1.1, al)); apoya(VI2)
+        luz(f, (-.75, -.7, .8), 1.7, .5, vela=(O6 + 1.05, .3, .55), ve=16); cam((O6 + lerp(.25, -.12, q), lerp(.5, .3, q), lerp(1.0, 1.42, q)), lerp(26, 60, q), lerp(13, 5, q), lerp(7.6, 3.1, q)); cae(NV6, f, O6, .045, 9, .5)
+    elif f < N["n4"]:                                                   # N2 · casi dos años de trabajo (pasan los días)
+        t_ = f - N["n2"]; d = min(3, t_ // 27); q = t_ / 108; s_ = math.sin(f * .55); X = (-.75, .35, -.25, .6)[d]
+        posa(VIC, X, -.36, N2, torso=.42 + .02 * s_, cab=(.42, (.1, -.15, .1, 0)[d], .05), bd=(1.42 + .1 * s_, .05, .45 - .15 * s_), bi=(1.38, .1 + .05 * s_, .42), dd=.8, di=.6, ceja=.25, ojo=.95)
+        L = (("#5E86B8", 1.9, "#B4CAEC", (.35, .9, .9)), ("#D9A46A", 2.2, "#F0C79A", (.8, .8, .5)), ("#40597F", 1.5, "#9DB6DE", (-.4, .9, .8)), ("#93A9C4", 2.3, "#CFDDF0", (0, .9, 1.0)))[d]
+        luz(f, L[3], L[1], .42, col=L[2], vela=(VX, VY - .05, 1.16), ve=30 if d % 2 == 0 else 10); VID.node_tree.nodes["Emission"].inputs[0].default_value = (*lin(L[0]), 1); VELO.location = (X + .55, -1.75, 1.75); VELA.energy = 26 if d % 2 == 0 else 12
+        cam((X * .35, -.7, 1.42), lerp(-24, 20, q), lerp(10, 6, q), lerp(4.6, 4.0, q))
+    elif f < N["n5"]:                                                   # N4 · sola en la mesa
+        q = s01(1228, 100); mi = s01(1236, 18); tr = s01(1286, 26); ver(FRC, False)
+        for j, o in enumerate(VIDR): a = j * .628; ver(o, True); o.location = (2.75 + .5 * math.cos(a), .95 + .4 * math.sin(a), .06)
+        g_ = .12 * math.sin(f * .16) * (1 - tr)
+        posa(CR1, MX - .18, MY, 0, z=MZ + .06, sentado=True, torso=.12 + .2 * tr + resp * .5, bd=(lerp(.6, .72, mi), -.08, lerp(.95, 1.15, mi) + g_), bi=(lerp(.55, .66, mi), -.08, lerp(1.0, 1.2, mi) - g_), dd=.3 + .3 * math.sin(f * .16), di=.3 - .25 * math.sin(f * .16), cab=(.42 + .15 * tr, .12 * math.sin(f * .055), 0), ceja=-.5, boca=.2, ojo=lerp(1.0, .7, tr))
+        for o in CR1['todo']: o.name.startswith(('Cr1_mus', 'Cr1_pan', 'Cr1_bo', 'Cr1_pie')) and o.name != 'Cr1_boca' and ver(o, False)   # las piernas van bajo la sábana
+        VID.node_tree.nodes["Emission"].inputs[0].default_value = (*lin("#5E86B8"), 1); luz(f, (.55, -.8, .8), 1.5, .4, vela=(1.7, -.2, 1.9), ve=22); cam((MX + .2, MY + .1, lerp(1.35, 1.75, q)), lerp(60, 46, q), lerp(20, 6, q), lerp(2.75, 2.0, q), 38)
+    elif f < N["n6"]:                                                   # N5 · aprende a hablar junto a la ventana
+        q = s01(1330, 110); ha = clamp((f - 1372) / 6) * clamp((1436 - f) / 6); h1 = .5 + .5 * math.sin(f * .75) * math.sin(f * .31)
+        for h_, sg in POS: h_.rotation_euler = (0, 0, -math.pi * .94 if sg > 0 else math.pi * .94)
+        for o in ALD + NIN: ver(o, True)
+        ALD[0].location.z = 1.83 + .012 * math.sin(f * .5); NIN[0].location.z = 1.68 + .012 * math.sin(f * .42 + 1)
+        posa(CR2, O2 - 1.62, .72, .62, torso=.13 + resp * .4, cab=(.12, -.12, .1 + .05 * math.sin(f * .05)), bd=(.55, .0, 1.5), bi=(.3, .0, .6), dd=.4, ceja=-.42, boca=.2 + .6 * ha * h1, ojo=1.1)
+        LUZV.node_tree.nodes["Emission"].inputs[1].default_value = 1.7; luz(f, (-.7, -.5, .9), 1.3, .42, vela=(O2 - .55, .75, 2.05), ve=46); cam((O2 + lerp(-.66, -.8, q), 1.0, lerp(1.6, 1.75, q)), lerp(14, 21, q), lerp(7, 3, q), lerp(6.2, 4.7, q)); cae(NV2, f, O2, .045, 9, .5)
+    elif f < N["n7"]:                                                   # N6 · su reflejo
+        q = s01(1444, 112); ba = s01(1452, 26); su = s01(1500, 7); to = s01(1522, 22); kw = dict(rod=1, torso=lerp(.12, .52, ba) - .4 * su, cab=(lerp(.1, .42, ba) - .12 * su, 0, 0), bd=(lerp(.2, .5, ba) + 1.05 * to, -.05 * to, .5 + 1.35 * to), bi=(lerp(.2, .5, ba) + .5 * su, .12, .5 + .5 * su), dd=.3, di=.3, ceja=lerp(-.1, -.55, su), boca=lerp(.2, .62, su) - .25 * to, ojo=lerp(.9, 1.4, su) - .3 * to)
+        posa(CR2, O8, .12, N2, **kw); posa(CR3, O8, .12, N2, **kw); apoya(CR2, .036); z = CR2["root"].location.z; CR3["root"].location.z = -z
+        luz(f, (.35, -.9, .55), 1.7, .75, cielo_="#1C2F4A"); cam((O8, -.35, lerp(.4, .2, q)), lerp(-13, 4, q), lerp(24, 19, q), lerp(6.6, 5.7, q)); cae(NV8, f, O8, .04, 7, .3)
+        up(); g0 = f - 1484; p = CR2["cz"].matrix_world @ Vector((.13, .0, .06)); ver(GOT, 0 <= g0 < 9); GOT.location = (p.x, p.y, lerp(p.z, .02, clamp(g0 / 9) ** 2))
+        for j, o in enumerate(OND): t_ = (f - 1493 - j * 9) / 34; ver(o, 0 < t_ < 1); r = .06 + .95 * max(t_, 0); o.location = (O8, -1.0, .012 + j * .002); o.scale = (r, r, 1)
+    elif f < N["n8"]:                                                   # N7 · le pide una compañera
+        q = s01(1558, 118); kn = s01(1560, 16); pi_ = s01(1572, 18); no = s01(1618, 20); an = rampa(f, 1636, 42); cae_ = s01(1640, 20)
+        for pl, sg in PLA: pl.location.x = O4 + sg * .02
+        posa(VI2, O4 - 1.15 - .75 * an, 0, math.pi * no, fase=(f - 1636) * .27, amp=.32 if an > 0 else 0, torso=.05 + resp, cab=(lerp(.12, .3, no), 0, 0), bd=(.1, .1, .4), bi=(.1, .1, .4), dd=.8, di=.8, ceja=.35)
+        posa(CR2, O4 + .75, 0, math.pi, rod=kn, torso=.16 * kn + .12 * cae_, cab=(-.1 + .5 * cae_, 0, 0), bd=(1.3 * pi_ * (1 - cae_), .12, .3), bi=(1.2 * pi_ * (1 - cae_), .12, .35), dd=.15 + .3 * cae_, di=.15 + .3 * cae_, ceja=-.5, ojo=1.1 - .5 * cae_); apoya(CR2); apoya(VI2)
+        luz(f, (.25, -.8, .8), 1.8, .5); cam((O4 - .12 + .3 * cae_, 0, lerp(1.3, 1.25, q)), lerp(-14, 10, q), lerp(9, 5, q), lerp(8.0, 6.4, q)); cae(NV4, f, O4, .06, 8, 1.0)
+    elif f < N["n9"]:                                                   # N8 · le quitó a quien más amaba
+        q = s01(1678, 112); ap = f >= 1712; r = fl(f, 1728, 1766); [ver(o, True) for o in ROL]; ver(FLAMA, not ap); sil = f >= 1728; so = math.sin(f * .5) * .02
+        posa(VIC, MX - .75, -2.12, math.pi / 2, rod=1, torso=.34 + so, cab=(.5, 0, 0), bd=(2.0, .05, .15), bi=(2.05, .05, .1), dd=.15, di=.15); [setattr(kn_, 'rotation_euler', (0, 1.74, 0)) for _, kn_ in VIC['pi'].values()]; apoya(VIC, .045)
+        [ver(o, sil) for o in SIL]; VID.node_tree.nodes["Emission"].inputs[0].default_value = (*lin("#5E86B8"), 1); luz(f, (.3, -.8, .9), 1.1 if not ap else .8, .3, rel=.4 * r, vela=(VX, VY - .05, 1.16), ve=0 if ap else 40, vid=.6); z2 = s01(1716, 66); cam((lerp(MX - .35, 0, z2), lerp(-1.1, 2.2, z2), lerp(1.5, 2.75, z2)), lerp(-10, 0, q), lerp(10, 2, z2), lerp(5.4, 4.7, z2))
+    else:                                                               # N9 · hasta el fin del hielo
+        t_ = f - N["n9"]; q = s01(1792, 106); yv = -4.6 + t_ * .0125; yc = 6.0 + t_ * .017; tz = .1 * math.sin(f * .1)
+        posa(VI2, O7 - .25, yv, math.pi / 2, fase=f * .2, amp=.3, torso=.38 + .05 * math.sin(f * .2), cab=(-.1, 0, tz), bd=(.9, .1, .6), bi=(.15, .2, .5), dd=.9); apoya(VI2)
+        gi = s01(1846, 22); posa(CR2, O7 + 1.0, yc if f < 1846 else 6.0 + 54 * .017, math.pi / 2, fase=f * .2, amp=.36 * (1 - gi), torso=.12, giro=-1.1 * gi, cab=(.1, -1.2 * gi, 0), bd=(.1, .1, .3), bi=(.1, .1, .3), ceja=-.2); apoya(CR2)
+        [ver(o, o.location.y < CR2["root"].location.y - .2) for o in HU7]
+        luz(f, (.3, .9, .5), 2.3, .62, cielo_="#1A2C45"); cam((O7 + .1, yv + 1.4, lerp(1.7, 2.1, q)), lerp(1, -3, q), lerp(8, 3.5, q), lerp(5.6, 6.6, q)); cae(NV7, f, O7, .06, 8, 1.2, yv + 2)
+
+
+_viejo = update
+def update(f):
+    if f >= 1000: return nuevas(f)
+    quita(CR3); [ver(o, False) for o in EXTRA]
+    return _viejo(f)
+
+
 if OPT.get("chequeo") == "1":
-    pers = {P["nm"]: (lambda n: (lambda o: o.name.startswith(n + "_")))(P["nm"]) for P in (VIC, VI2, CR1, CR2)}; cosas = ("mes_", "esc_", "bob_", "mu_", "est", "lib_", "sl_", "hie", "tem", "roca5", "cas_", "postg", "sec_", "ser_", "vent_", "mon")
-    pers["cosas"] = lambda o: o.name.startswith(cosas); an = [P["nm"] for P in (VIC, VI2, CR1, CR2)]
-    k.chequeo(NF, update, pers, [(a, "cosas") for a in an] + [(a, c) for i, a in enumerate(an) for c in an[i + 1:]], int(OPT.get("muestras", 60)), PROY / "choques.json", [])
+    pers = {P["nm"]: (lambda n: (lambda o: o.name.startswith(n + "_")))(P["nm"]) for P in (VIC, VI2, CR1, CR2, CR3)}; cosas = ("mes_", "esc_", "bob_", "mu_", "est", "lib_", "sl_", "hie", "tem", "roca5", "cas_", "postg", "sec_", "ser_", "vent_", "mon", "lap_", "tem7", "rocl")
+    pers["cosas"] = lambda o: o.name.startswith(cosas); an = [P["nm"] for P in (VIC, VI2, CR1, CR2, CR3)]
+    k.chequeo(1900, update, pers, [(a, "cosas") for a in an] + [(a, c) for i, a in enumerate(an) for c in an[i + 1:]], int(OPT.get("muestras", 60)), PROY / "choques.json", [])
 else:
-    k.render(NF, SAL, update)
+    k.render(1900, SAL, update)
