@@ -121,6 +121,11 @@ por qué duerme tanto, por qué se mete en cajas… (y en perros: por qué te hu
   cuadro a 1080×1920). Paletas `cafe`, `gris`, `naranja`. `animar(partes, f)` es función pura del cuadro: respira, mueve la cola en S,
   ladea la cabeza, parpadeo rápido y **parpadeo lento**, orejas atentas; los tiempos de cada gesto se pasan en `guion`.
   Falta por agregar cuando el guion lo pida: `caminar`, `amasar`, `maullar` (boca), `frotar`, `congelarse`.
+- **`mis_gatos.py`: LOS GATOS DEL USUARIO (Kitty, Pancho, Moni y Kibi). Son los protagonistas por defecto; el café solo si lo pide.**
+  `construir('K'|'P'|'M'|'B', lugar, giro, detalle=.55)` y `posar(p, f, fps, T, gestos)`: párpados, boca, mirada, ladeo, orejas caídas,
+  amasar, levantar la pata, agacharse y cola. Cómo es cada uno: `puros-gatos/SKILL.md`. Moni es ella; los otros tres, él.
+  `mi_casa.py`: pared de piedritas, piso de madera, tapete y torre gris. `escena_mis_gatos.py`: los cuatro juntos (o `--solo K`), plantilla
+  de escena; `fijar()` aligera el pelo y NO se quita (sin eso tarda 4 veces más). En la nube, ~10 s por cuadro a escala .6.
 - `sala.py`: `sala()` y `luz_de_dia()` con los colores de § 2.2. Faltan `jardin()`, `calle()` y `cama_dona()` (mismo estilo: cajas
   redondeadas con `comun3d.caja_redonda` y materiales `mate`).
 - `humano.py`: todavía no existe; se hace la primera vez que un guion lo necesite (el muñeco de § 2.3).
@@ -144,3 +149,4 @@ Las de `BASE-motor.md § 5 a § 8` (toma corrida, que quepa en el saldo, nunca r
 - Ternura sin burla: nunca se ríe del animal ni del dueño.
 - Sin marcas ni logos (de comida, arena, juguetes) en los sets.
 - Un video a la vez, con la voz del usuario.
+- En sus videos salen sus cuatro gatos (`mis_gatos.py`), con sus colores y su carácter; sus fotos nunca se suben al repositorio.
