@@ -1,0 +1,20 @@
+{
+ "slug": "gatos-3d",
+ "nombre": "Gatos 3D",
+ "version": "2026-11-26b",
+ "python": "3.12",
+ "blender": true,
+ "playwright": false,
+ "voz": "eleven",
+ "voces": 1,
+ "whisper": true,
+ "prueba": {
+  "comandos": [
+   [
+    "-c",
+    "import os,subprocess,sys; os.chdir(r'{P}'); sys.exit(subprocess.call([sys.executable, r'{SKILL}/motor/variantes/gatos/motor.py', 'prueba', '1.5', '5.5']))"
+   ]
+  ],
+  "sale": "prueba-gatos3d.jpg"
+ }
+}
